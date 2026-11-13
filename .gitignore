@@ -1,18 +1,7 @@
-# Dependencies
 node_modules/
-package-lock.json
-        
-# Logs
-*.log
-npm-debug.log*
-notes.txt
-        
-# Environment variables
-.env
 
-# SSL Certificates
+# Local secrets and notes, never committed
+.env
 .ssh/
 *.pem
-
-# Build output
-dist/
+notes.txt

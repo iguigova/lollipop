@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lollipop: feature requests on any product</title>
+<meta name="description" content="Ask for a feature on any product by its web address, back what others asked, point to a product that has it, or offer to build it. Carried by public Nostr relays: no server, no account.">
+<link rel="icon" href="public/images/lollipop_logo_01.png">
+<link rel="stylesheet" href="../brand.css">
+<link rel="stylesheet" href="lollipop.css">
+<script src="../brand.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "@noble/curves/secp256k1.js": "https://cdn.jsdelivr.net/npm/@noble/curves@2.4.0/secp256k1.js/+esm",
+    "@noble/hashes/sha2.js": "https://cdn.jsdelivr.net/npm/@noble/hashes@2.4.0/sha2.js/+esm",
+    "@noble/hashes/utils.js": "https://cdn.jsdelivr.net/npm/@noble/hashes@2.4.0/utils.js/+esm"
+  }
+}
+</script>
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="public/images/lollipop_logo_01.png" alt="">
+    <div>
+      <h1>lollipop</h1>
+      <p class="tag">Ask for the feature. Find who has it, or who will build it.</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Product</h2>
+      <div>
+        <form id="product">
+          <label for="url">The product's web address, or its repo</label>
+          <div class="row">
+            <input id="url" name="product" type="url" required
+                   placeholder="https://github.com/owner/repo">
+            <button type="submit">Show requests</button>
+          </div>
+        </form>
+        <p id="status" role="status"></p>
+      </div>
+    </section>
+
+    <section id="ask" hidden>
+      <h2>Ask</h2>
+      <div>
+        <form id="request">
+          <label for="text">What is it missing?</label>
+          <textarea id="text" rows="3" maxlength="2000" required></textarea>
+          <div id="asked" hidden>
+            <p class="note">Already asked? Back it instead:</p>
+            <ul id="similar"></ul>
+          </div>
+          <button type="submit">Ask</button>
+        </form>
+        <p id="identity" class="note"></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Requests</h2>
+      <div>
+        <ol id="board"></ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <div>
+        <p>A request is a public Nostr comment on the product's address,
+          labelled as a request. Backing one, saying another product has
+          it, and offering to build it are answers to it. People make the
+          matches; the page sorts them, most backed first.</p>
+        <p>There is no lollipop server and no account. A key made in this
+          browser signs what you post. Requests are comments that
+          <a href="../boca/">boca</a> shows on the product's page, and boca's
+          comments can be answered here.</p>
+        <p>The <a href="https://github.com/iguigova/lollipop#readme">README</a>
+          has the details and the limits.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="line"><a href="/">Ilka Guigova</a> · <a href="https://github.com/iguigova/lollipop">github.com/iguigova/lollipop</a> · MIT</div>
+    <div class="band" aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>

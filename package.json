@@ -1,58 +1,20 @@
 {
     "name": "lollipop",
-    "version": "1.1.0",
-    "description": "A node.js server providing APIs for a bazaar for software products and features",
-    "main": "dist/server.js",
-    "type": "module",
-    "scripts": {
-        "start": "node dist/server.js",
-        "dev": "nodemon dist/server.js",
-        "build": "babel src -d dist --copy-files",
-        "watch": "babel src --out-dir dist --copy-files --watch",
-        "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --silent --reporters=\"default\"",
-        "test:app": "node --experimental-vm-modules node_modules/jest/bin/jest.js -- ./tests/app.test.js",
-        "test:routes": "node --experimental-vm-modules node_modules/jest/bin/jest.js -- ./tests/routes.test.js",
-        "test:utils:files": "node --experimental-vm-modules node_modules/jest/bin/jest.js -- ./tests/utils/files.test.js",
-        "test:utils:env": "node --experimental-vm-modules node_modules/jest/bin/jest.js -- ./tests/utils/env.test.js",
-        "test:utils:logs": "node --experimental-vm-modules node_modules/jest/bin/jest.js -- ./tests/utils/logs.test.js",
-        "test:utils:callstack": "node --experimental-vm-modules node_modules/jest/bin/jest.js -- ./tests/utils/callstack.test.js",
-        "test:utils:queue": "node --experimental-vm-modules node_modules/jest/bin/jest.js -- ./tests/utils/queue.test.js",
-        "test:utils:dates": "node --experimental-vm-modules node_modules/jest/bin/jest.js -- ./tests/utils/dates.test.js",
-        "test:utils": "node --experimental-vm-modules node_modules/jest/bin/jest.js -- ./tests/utils/*",
-        "generate-certs": "mkdir -p .ssh && openssl req -x509 -newkey rsa:4096 -keyout .ssh/key.pem -out .ssh/cert.pem -days 365 -nodes -subj '/CN=localhost'"
+    "version": "2.0.0",
+    "private": true,
+    "description": "Feature requests on any product, carried by public Nostr relays: ask, back, point to a product that has it, or offer to build it.",
+    "homepage": "https://iguigova.github.io/lollipop/",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/iguigova/lollipop.git"
     },
-    "keywords": [
-        "bazaar",
-        "software",
-        "api"
-    ],
-    "author": "oceanhue",
+    "author": "Ilka Guigova",
     "license": "MIT",
-    "engines": {
-        "node": ">=14.0.0"
-    },
-    "dependencies": {
-        "pg": "^8.13.1",
-        "react": "^18.2.0",
-        "react-dom": "^18.2.0"
-    },
+    "type": "module",
     "devDependencies": {
-        "@babel/cli": "^7.25.7",
-        "@babel/core": "^7.25.8",
-        "@babel/preset-env": "^7.25.8",
-        "@babel/preset-react": "^7.25.7",
-        "jest": "^27.5.1",
-        "nodemon": "^2.0.12",
-        "supertest": "^6.3.4"
+        "linkedom": "0.18.13"
     },
-    "jest": {
-        "testEnvironment": "node",
-        "transform": {},
-        "testMatch": [
-            "**/tests/**/*.test.js"
-        ]
-    },
-    "nodemonConfig": {
-        "ext": "js,json"
+    "scripts": {
+        "test": "node --test --experimental-test-coverage --test-coverage-include='src/**' --test-coverage-lines=100 'test/*.test.js'"
     }
 }
