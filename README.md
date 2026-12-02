@@ -39,22 +39,11 @@ oldest first among equals.
   stays in its local storage. It signs what you post, and its first eight
   hex digits are the name others see.
 
-## Edges
+## Use it
 
-- A post cannot be edited or deleted once a relay has it.
-- The key lives only in this browser. Clearing the site's storage makes
-  a new key and a new name. A browser that blocks site storage cannot
-  open the page.
-- There is no muting: every request and answer on the product shows.
-- Similar wording is shared words of three letters or more, not meaning:
-  "dark mode" and "night theme" do not match.
-- A relay keeps what it chooses. Requests can disappear if every relay
-  drops them.
-
-## Develop
-
-lollipop uses boca's Nostr code as it is, by relative path, so the two
-repos sit side by side, as they do on the site:
+Open the live page. To run it yourself: lollipop uses boca's Nostr code as
+it is, by relative path, so the two repos sit side by side, as they do on
+the site:
 
 ```sh
 git clone https://github.com/iguigova/boca
@@ -69,6 +58,18 @@ jsDelivr at the versions boca pins, and a test fails if they differ. To
 see it locally, serve the folder that holds both repos and `brand.css`,
 then open `/lollipop/`.
 
+## Edges
+
+- A post cannot be edited or deleted once a relay has it.
+- The key lives only in this browser. Clearing the site's storage makes
+  a new key and a new name. A browser that blocks site storage cannot
+  open the page.
+- There is no muting: every request and answer on the product shows.
+- Similar wording is shared words of three letters or more, not meaning:
+  "dark mode" and "night theme" do not match.
+- A relay keeps what it chooses. Requests can disappear if every relay
+  drops them.
+
 ## Licence
 
-MIT.
+MIT. See [LICENSE](LICENSE).
