@@ -11,12 +11,7 @@ input, textarea { font: inherit; color: var(--ink); background: var(--bg);
 .row input { width: auto; }
 textarea { resize: vertical; }
 
-button { font: inherit; font-size: 13px; color: var(--link); background: none;
-  border: 1px solid var(--hair); border-radius: 4px; padding: 0 12px;
-  min-height: 44px; cursor: pointer; justify-self: start; }
-button:hover { border-color: var(--link); }
-button[type="submit"] { color: var(--bg); background: var(--link);
-  border-color: var(--link); }
+button { font-size: 13px; justify-self: start; }
 
 #status, .note { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
 [hidden] { display: none !important; }
