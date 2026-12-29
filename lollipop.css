@@ -1,5 +1,5 @@
 header { justify-content: flex-start; align-items: center; gap: 16px; }
-header img { width: 64px; height: 64px; border-radius: 50%; }
+header img { width: 64px; height: 64px; border: 1px solid var(--line); border-radius: 50%; }
 
 form { display: grid; gap: 6px; max-width: 70ch; }
 label { font-size: 13px; display: grid; gap: 4px; }
